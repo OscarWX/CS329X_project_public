@@ -1,0 +1,35 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+data/raw/
+data/cache/
+data/teacher/
+data/rewrites/
+results/**/*.parquet
+.DS_Store
+# student runs: keep manifests, logs and eval outputs in git, never weights
+runs/**/checkpoint/
+runs/**/*.safetensors
+runs/**/*.bin
+runs/**/*.pt
+logs/
+data/sft/
+data/sft_paired/
+# E2c SFT files are rebuilt on the cluster from the committed demos; keep only *.meta.json and runs.txt
+data/sft_e2c/*.jsonl
+data/sft_e2ck/*.jsonl
+data/sft_e2ckn/*.jsonl
+data/sft_e2cnf/*.jsonl
+data/sft_e2c_paired/*.jsonl
+data/sft_e2c_mix25/*.jsonl
+data/sft_e2c_mix50/*.jsonl
+data/prompts/e2c_CK_prompts.jsonl
+# derived E2c prompt files (cat of the committed wave files; 17b new-prompts output)
+data/prompts/contested_pool_T1_screened.jsonl
+data/prompts/e2c_*_new_prompts.jsonl
+# assembled per-teacher E2c demo files (17b assemble of committed sources); rebuilt on the cluster
+data/teacher_e2c/*_e2c_C_demo.jsonl
+data/teacher_e2c/*_e2c_K_demo.jsonl
